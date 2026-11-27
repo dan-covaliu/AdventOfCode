@@ -1,0 +1,41 @@
+day5_part1.txt
+
+with open( 'AdventofCode/2025/Day5.txt') as f:
+day5TestData = f.read().strip() .split("\n')
+# day5TestData = ‘’’10-14
+# 16-20
+# 3-5
+# 70-75
+# 61-70
+# 41-46
+# 12-18
+# 41-80
+# 1
+# 5
+# 8
+# 11
+# 17
+# 32’’’. split('ln")
+blankLineAt = day5TestData.index(')
+ranges = [(int(line.split('-')[®]), int(line.split('-')[1])) for line in day5TestData[:blankLineAt.]] ranges-sort()
+freshIngredients = 0
+for ingredient in day5TestData[blankLineAt+1:]:
+ingredientNum = int(ingredient)
+for r in ranges:
+if rle] ‹= ingredientNum <= r[1]:
+freshingredients += 1 break
+print ("Fresh ingredients:", freshingredients)
+
+# 674 GOOD!
+#============
+allFreshIngredients = ranges[0][1] - ranges[0][0] + 1
+maxEnd = ranges[0][1]
+for i in range(1,len(ranges)) : if ranges[i][1] > maxEnd:
+if ranges [i]le] ‹= ranges[i-1][1]:
+allFreshIngredients = allFreshIngredients + ranges[i][1] - ranges[i-1][1]
+else:
+allFreshIngredients = allFreshIngredients + ranges[i][1] - ranges[i][0] + 1
+maxEnd = ranges[i][1]
+print("A11 fresh ingredients:", allfreshIngredients)
+# 342572021918433 too Low
+# 352743972082797 too high
