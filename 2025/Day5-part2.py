@@ -1,42 +1,12 @@
-with open('2025/Day5.txt') as f:
-    day5TestData = f.read().strip() .split('\n')
+# include file day5-part1.py
+import importlib.util, pathlib
 
-# day5TestData = '''10-14
-# 16-20
-# 3-5
-# 12-18
-# 14-14
-# 20-25
-# 30-40
-# 32-32
-# 33-34
-# 40-40
-# 3-3
+path = pathlib.Path(__file__).parent / "Day5-part1.py"
+spec = importlib.util.spec_from_file_location("day5_part1", path)
+day5_part1 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(day5_part1)
 
-# 1
-# 5
-# 8
-# 11
-# 17
-# 32'''. split('\n')
-
-blankLineAt = day5TestData.index('')
-
-ranges = [(int(line.split('-')[0]), int(line.split('-')[1])) for line in day5TestData[:blankLineAt]]
-ranges.sort()
-
-freshIngredients = 0
-for ingredient in day5TestData[blankLineAt+1:]:
-    ingredientNum = int(ingredient)
-    for r in ranges:
-        if r[0] <= ingredientNum <= r[1]:
-            freshIngredients += 1
-            break
-print ("Fresh ingredients:", freshIngredients)
-
-# 674 GOOD!
-
-#============
+ranges = day5_part1.ranges
 
 minStart = ranges[0][0]
 maxEnd = ranges[0][1]
@@ -71,4 +41,4 @@ print("All fresh ingredients:", allFreshIngredients)
 
 # 342572021918433 too Low
 # 352743972082797 too high
-# 352509891817881 Good!
+# All fresh ingredients: 352509891817881 GOOD!

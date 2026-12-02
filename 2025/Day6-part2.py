@@ -48,4 +48,4 @@ print("Block results:", blockResults)
 print("Sum of block results:", sum(blockResults))
 
 # 11950004803933 too low
-# 11950004808442 
+# Sum of block results: 11950004808442 GOOD!
