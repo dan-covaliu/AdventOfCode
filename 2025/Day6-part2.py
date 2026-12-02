@@ -44,7 +44,6 @@ while operatorPosition >= 0:
 
     operatorPosition = nextOperatorPosition
 
-print("Block results:", blockResults)
 print("Sum of block results:", sum(blockResults))
 
 # 11950004803933 too low
