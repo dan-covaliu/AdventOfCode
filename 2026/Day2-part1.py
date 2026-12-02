@@ -12,12 +12,8 @@ def calculate_distance(program):
     # for each character in the program, move the pointer and update the distance
     for char in program:
         charPosition = waypoints.index(char)
-        if charPosition == pointer:
-            distance = distance + 6
-        if charPosition > pointer:
-            distance = distance + charPosition - pointer
-        if charPosition < pointer:
-            distance = distance + 6 - (pointer - charPosition)
+        distance = distance + charPosition - pointer
+        distance = distance + len(waypoints) if charPosition <= pointer else distance
         pointer = charPosition
     return distance
 
