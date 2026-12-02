@@ -8,26 +8,11 @@ spec.loader.exec_module(day2_part1)
 
 program = day2_part1.program
 
-# rearrange the program so that all the 'r' characters are at the beginning, followed by all the 'o' characters, and so on
+# rearrange the program so that all the 'r' characters are at the beginning (partial distance 6), followed by all the rest in reverse order (partial distance v5,b4,g3,y2,o1)
 rearrangedWaypoints = ['r','v','b','g','y','o']
 rearrangedProgram = ''.join(sorted(program, key=lambda x: rearrangedWaypoints.index(x)))
 
-distance = 0
-waypoints = ['r','o','y','g','b','v']
-pointer = waypoints.index('r')
-
-# for each character in the program, move the pointer and update the distance
-for char in rearrangedProgram:
-    charPosition = waypoints.index(char)
-    if charPosition == pointer:
-        distance = distance + 6
-    if charPosition > pointer:
-        distance = distance + charPosition - pointer
-    if charPosition < pointer:
-        distance = distance + 6 - (pointer - charPosition)
-    pointer = charPosition
-
-print("Distance:", distance)
+print("Distance:", day2_part1.calculate_distance(rearrangedProgram))
 
 # Distance: 5699 Bad!
 # Distance: 5713 Good!
